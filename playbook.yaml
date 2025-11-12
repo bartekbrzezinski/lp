@@ -1,6 +1,18 @@
 ---
 - hosts: all
   tasks:
-    - name: test
+    - name: Placeholder
       debug:
-        msg: "meh"
+        msg: "Install RKE2"
+
+    - name: Placeholder
+      debug:
+        msg: "Install Helm"
+
+    - name: Placeholder
+      debug:
+        msg: "Install MetalLB"
+
+    - name: Placeholder
+      debug:
+        msg: "Deploy app"
