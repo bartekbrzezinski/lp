@@ -1,0 +1,7 @@
+---
+- hosts: all
+  roles:
+    - rke2
+    - helm
+    - metallb
+    - lpapp
