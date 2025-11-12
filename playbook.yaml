@@ -14,6 +14,20 @@
         creates: /usr/local/lib/systemd/system/rke2-server.service
       become: yes
 
+    - name: Make RKE2 default config path
+      ansible.builtin.file:
+        path: /etc/rancher/rke2
+        state: directory
+      become: yes
+
+    - name: Make RKE2 config file
+      # TODO: change lineinfile to proper template if time allows
+      ansible.builtin.lineinfile:
+        path: /etc/rancher/rke2/config.yaml
+        line: "cni: calico"
+        create: true
+      become: yes
+
     - name: Enable and start RKE2 server
       ansible.builtin.service:
         name: rke2-server
