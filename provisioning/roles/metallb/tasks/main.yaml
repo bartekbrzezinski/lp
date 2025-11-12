@@ -15,7 +15,7 @@
 
 - name: Wait for RKE2 to finish helm releases
   ansible.builtin.wait_for:
-    timeout: 60
+    timeout: 120
   delegate_to: localhost
 
 - name: Create IP address pool resource
