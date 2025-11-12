@@ -1,6 +1,7 @@
 ---
 - hosts: all
   roles:
+    - common
     - rke2
     - helm
     - metallb
