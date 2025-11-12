@@ -1,4 +1,13 @@
 ---
-- name: Placeholder
-  debug:
-    msg: "Install Helm"
+- name: Get Helm install script
+  ansible.builtin.get_url:
+    url: "https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3"
+    dest: ./helm_install.sh
+    mode: +x
+
+- name: Install Helm
+  ansible.builtin.shell:
+    cmd: "./helm_install.sh"
+    # A little hack to make install task idempotent
+    creates: /usr/local/bin/helm
+  become: yes
