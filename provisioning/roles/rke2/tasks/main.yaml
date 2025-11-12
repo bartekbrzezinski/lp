@@ -33,3 +33,14 @@
     enabled: true
     state: started
   become: yes
+
+# Provide RKE2's kubeconfig for other k8s utilities
+- name: Copy RKE2 kubeconfig
+  ansible.builtin.copy:
+    remote_src: true
+    src: /etc/rancher/rke2/rke2.yaml
+    # TODO: remove hardcoded stuff
+    dest: /home/vagrant
+    owner: vagrant
+    group: vagrant
+  become: yes
