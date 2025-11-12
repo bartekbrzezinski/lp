@@ -11,4 +11,8 @@
     cmd: "./helm_install.sh"
     # A little hack to make install task idempotent
     creates: /usr/local/bin/helm
-  become: yes
+
+# This plugin makes Ansible Helm module complain a bit less
+- name: Install helm diff plugin
+  kubernetes.core.helm_plugin:
+    plugin_path: https://github.com/databus23/helm-diff
