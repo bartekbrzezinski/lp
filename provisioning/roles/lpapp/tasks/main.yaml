@@ -1,4 +1,47 @@
 ---
-- name: Placeholder
-  debug:
-    msg: "Deploy app"
+
+- name: Create namespace for LP app
+  kubernetes.core.k8s:
+    name: lp
+    api_version: v1
+    kind: Namespace
+    state: present
+    kubeconfig: rke2.yaml
+
+- name: Deploy LP app pod
+  kubernetes.core.k8s:
+    state: present
+    kubeconfig: rke2.yaml
+    namespace: lp
+    definition:
+      apiVersion: v1
+      kind: Pod
+      metadata:
+        name: nginx
+        labels:
+          app.kubernetes.io/name: LPapp
+      spec:
+        containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 8080
+              name: http-web-svc
+
+- name: Create LP app service
+  kubernetes.core.k8s:
+    state: present
+    kubeconfig: rke2.yaml
+    namespace: lp
+    definition:
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: lpsvc
+      spec:
+        selector:
+          app.kubernetes.io/name: LPapp
+        ports:
+          - port: 80
+            targetPort: 8080
+        type: LoadBalancer
