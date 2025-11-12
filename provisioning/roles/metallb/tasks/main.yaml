@@ -1,4 +1,42 @@
 ---
-- name: Placeholder
-  debug:
-    msg: "Install MetalLB"
+
+- name: Add MetalLB Helm repo
+  kubernetes.core.helm_repository:
+    repo_name: metallb
+    repo_url: https://metallb.github.io/metallb
+
+- name: Install MetalLB
+  kubernetes.core.helm:
+    release_name: metallb
+    release_namespace: metallb-system
+    chart_ref: metallb/metallb
+    create_namespace: true
+    kubeconfig: rke2.yaml
+
+- name: Create IP address pool resource
+  kubernetes.core.k8s:
+    state: present
+    kubeconfig: rke2.yaml
+    definition:
+      apiVersion: metallb.io/v1beta1
+      kind: IPAddressPool
+      metadata:
+        name: main-pool
+        namespace: metallb-system
+      spec:
+        addresses:
+        - 10.0.2.15-10.0.2.24
+
+- name: Enable IP auto-assign in MetalLB
+  kubernetes.core.k8s:
+    state: present
+    kubeconfig: rke2.yaml
+    definition:
+      apiVersion: metallb.io/v1beta1
+      kind: L2Advertisement
+      metadata:
+        name: main-advertisement
+        namespace: metallb-system
+      spec:
+        ipAddressPools:
+          - main-pool
